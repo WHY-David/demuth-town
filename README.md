@@ -26,4 +26,6 @@ To play full screen, press `F` or the button with the four corners. On an iPhone
 
 The sketchbook is made up for this game; the painter and his paintings are real. Typefaces after Sorts Mill Goudy (Barry Schwartz) and
 ChillHuoSong (ChillType), both under the [SIL Open Font License](https://openfontlicense.org). The walker’s laugh is a recording by
-[SnowFightStudios](https://freesound.org/s/643665/) (CC0).
+[SnowFightStudios](https://freesound.org/s/643665/) (CC0). The humming voices of the ending are adapted from
+[VocalSet](https://doi.org/10.5281/zenodo.1193957) (Julia Wilkins, Prem Seetharaman, Alison Wahl, Bryan Pardo), licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
