@@ -33,16 +33,19 @@
 :root:lang(zh) { --text: "Demuth Town Han", "Demuth Town Latin", "Songti SC", "Noto Serif CJK SC", "SimSun", serif; }      /* the Chinese face has no letters, only its own quotes and dashes */
 * { box-sizing: border-box; min-width: 0; }
 html, body { margin: 0; height: 100%; background: #ede6e3; overflow: hidden; color: var(--ink); font: 16px/1.5 var(--text); -webkit-user-select: none; user-select: none; }
-#sheet { position: fixed; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; opacity: 0; transition: opacity 1.4s; }
+/* --vh: a hundredth of what one sees of the page (src/page.js). Nothing is `fixed`: Safari makes such boxes higher than the page when they are full. */
+:root { --vh: 1vh; } @supports (height: 1dvh) { :root { --vh: 1dvh; } }
+body { position: relative; height: calc(100 * var(--vh)); } body > * { isolation: isolate; }
+#sheet { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; opacity: 0; transition: opacity 1.4s; }
 #sheet:active { cursor: grabbing; } .drawn #sheet { opacity: 1; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
 button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 kbd { display: inline-grid; place-items: center; min-width: 1.75em; height: 1.75em; padding: 0 .4em; font: 600 13px/1 var(--text); border: 1px solid var(--ink); background: var(--paper); }
 h1, h2, p, dl, dd { margin: 0; }
-.card { position: fixed; background: var(--paper); border: 1px solid var(--ink); transition: opacity .45s, transform .45s; }
+.card { position: absolute; background: var(--paper); border: 1px solid var(--ink); transition: opacity .45s, transform .45s; }
 .card[hidden] { display: block; visibility: hidden; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .3s, transform .3s, visibility 0s .3s; }
 
-#title { left: max(5vw, 20px); bottom: max(6vh, 20px); width: min(430px, calc(100vw - 40px)); padding: 26px 28px 28px; }
+#title { left: max(5vw, 20px); bottom: max(6 * var(--vh), 20px); width: min(430px, calc(100vw - 40px)); padding: 26px 28px 28px; }
 #title h1 { font: 700 clamp(40px, 6vw, 60px)/1.05 var(--han); }
 #title h1:lang(en) { font-size: clamp(36px, 6vw, 48px); }
 #title p { margin: 10px 0 20px; color: var(--soft); max-width: 24em; text-wrap: pretty; }
@@ -52,14 +55,14 @@ h1, h2, p, dl, dd { margin: 0; }
 .langs { display: inline-flex; border: 1px solid var(--ink); } .langs button { min-width: 76px; min-height: 40px; padding: 0 14px; font: 500 15px/1.2 var(--text); color: var(--ink); } .langs button + button { border-left: 1px solid var(--ink); }
 .langs button:hover { background: #e4d9cd; } .langs button[aria-pressed=true] { background: var(--ink); color: var(--paper); } #title .langs { margin-bottom: 14px; }
 
-#hint { left: 16px; right: 16px; bottom: max(7vh, 26px); margin: 0 auto; width: max-content; max-width: calc(100vw - 32px); min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 8px 16px; }
+#hint { left: 16px; right: 16px; bottom: max(7 * var(--vh), 26px); margin: 0 auto; width: max-content; max-width: calc(100vw - 32px); min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 8px 16px; }
 #hint[hidden] { display: flex; } #hint span { white-space: nowrap; } #hint b { font: 700 20px/1.2 var(--han); }
-#label { left: max(3vw, 16px); bottom: max(4vh, 16px); max-width: min(360px, calc(100vw - 32px)); padding: 14px 18px 15px; display: grid; grid-template-columns: 1fr auto; gap: 2px 22px; align-items: center; }
+#label { left: max(3vw, 16px); bottom: max(4 * var(--vh), 16px); max-width: min(360px, calc(100vw - 32px)); padding: 14px 18px 15px; display: grid; grid-template-columns: 1fr auto; gap: 2px 22px; align-items: center; }
 #label[hidden] { display: grid; } #label h2 { font: 700 24px/1.2 var(--han); } #label p { font-size: 14px; color: var(--soft); text-wrap: balance; }
 #leave { grid-row: 1 / 3; grid-column: 2; min-height: 44px; display: flex; align-items: center; gap: 8px; }
 @media (max-height: 600px) { #label { left: max(10px, env(safe-area-inset-left)); bottom: 10px; padding: 3px 12px 4px; gap: 0 16px; } #label h2 { font-size: 18px; } #label p { font-size: 12px; } }      /* a low window: leave the picture its room */
 
-#tools { position: fixed; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); display: flex; background: var(--paper); border: 1px solid var(--ink); transition: opacity .5s; }
+#tools { position: absolute; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); display: flex; background: var(--paper); border: 1px solid var(--ink); transition: opacity .5s; }
 #tools[hidden] { opacity: 0; pointer-events: none; visibility: hidden; }
 #tools button { min-width: 64px; height: 44px; padding: 0 14px; font-size: 14px; } #tools button + button { border-left: 1px solid var(--rule); } #tools button:hover, #tools [aria-expanded=true] { background: #e4d9cd; }
 #tools svg { display: block; width: 16px; height: 16px; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.6; } #tools #full { min-width: 48px; padding: 0; } #full[aria-pressed=false] .in, #full[aria-pressed=true] .out { display: none; }
@@ -88,8 +91,8 @@ h1, h2, p, dl, dd { margin: 0; }
 #help { padding: 16px 18px; } #help dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; align-items: center; } #help dt { white-space: nowrap; } #help dd { color: var(--soft); font-size: 15px; }
 .turn { min-height: 40px; min-width: 72px; padding: 0 14px; border: 1px solid var(--ink); color: var(--ink); }
 body:not(.touch) .fingers, .touch .keys { display: none !important; } .touch kbd { display: none; }
-#lost { left: 16px; right: 16px; top: 40vh; margin: 0 auto; width: max-content; max-width: calc(100vw - 32px); padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; } #lost[hidden] { display: flex; }
-#stick { position: fixed; width: 112px; height: 112px; margin: -56px 0 0 -56px; border: 1px solid var(--rule); border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .2s; }
+#lost { left: 16px; right: 16px; top: calc(40 * var(--vh)); margin: 0 auto; width: max-content; max-width: calc(100vw - 32px); padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; } #lost[hidden] { display: flex; }
+#stick { position: absolute; width: 112px; height: 112px; margin: -56px 0 0 -56px; border: 1px solid var(--rule); border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .2s; }
 #stick.on { opacity: 1; } #stick.run { border: 2px solid var(--ink); } #stick i { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px; border-radius: 50%; background: rgba(45, 41, 40, .28); }
 @media (min-aspect-ratio: 1/1) { #hint { left: calc(50vw + max(7vw, 64px)); right: auto; margin: 0; max-width: calc(50vw - max(7vw, 64px) - 16px); } }      /* beside the walker, not over the legs */
 @media (max-width: 520px) { #title { padding: 18px 20px 20px; } #title p { margin: 6px 0 14px; } #tools button { min-width: 56px; padding: 0 10px; } #help .langs button { min-width: 66px; padding: 0 10px; } }
@@ -101,7 +104,7 @@ body:not(.touch) .fingers, .touch .keys { display: none !important; } .touch kbd
   #map { top: max(8px, env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left)); width: 106px; } #map .layer b { font-size: 12px; } #map .hour { font-size: 11px; padding: 0 5px 1px; } #map .north { font-size: 10px; padding: 0 3px 1px; }
   #map p { height: 21px; padding: 0 6px; gap: 4px; } #map p b { font-size: 11px; } #map p:lang(en) { padding: 0 3px 0 4px; gap: 3px; } #map p b:lang(en) { font-size: 10px; letter-spacing: -.02em; } #map p span { bottom: 21px; font-size: 10px; padding: 0 4px; } #map p i { width: 7px; height: 10px; } #map .spot, #map .sight { width: 6px; height: 6px; margin: -3px; } #map .me { transform-origin: 50% 8px; width: 11px; height: 14px; margin: -8px -5.5px; } #map .fan { width: 60px; height: 49px; margin: -49px -30px; }
   #tools { top: max(8px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); } #tools button { position: relative; min-width: 50px; height: 34px; padding: 0 10px; font-size: 12.5px; } #tools button::after { content: ''; position: absolute; inset: -8px 0 -6px; }
-  #title br { display: none; } #title .langs { margin: 0 12px 0 0; vertical-align: middle; } #start, #stroll { margin-top: 9px; } #title .langs button { min-height: 46px; min-width: 70px; } #start { vertical-align: middle; }
+  #title { bottom: 12px; padding: 16px 26px 18px; } #title br { display: none; } #title .langs { margin: 0 12px 0 0; vertical-align: middle; } #start, #stroll { margin-top: 9px; } #title .langs button { min-height: 46px; min-width: 70px; } #start { vertical-align: middle; }
   #help { width: min(430px, calc(100vw - 28px)); padding: 9px 16px; } #help dl { gap: 5px 16px; } #help dt, #help dd { font-size: 14px; } #help .turn, #help .langs button { min-height: 34px; font-size: 14px; }
   .sheetlet { top: calc(max(8px, env(safe-area-inset-top)) + 42px); right: max(10px, env(safe-area-inset-right)); max-height: calc(100% - 58px); }
   #hint { bottom: max(14px, env(safe-area-inset-bottom)); min-height: 40px; padding: 4px 13px; gap: 9px; font-size: 14px; } #hint b { font-size: 17px; } #hint::after { content: ''; position: absolute; inset: -4px; }
@@ -114,26 +117,26 @@ body:not(.touch) .fingers, .touch .keys { display: none !important; } .touch kbd
 .name { display: flex; align-items: baseline; justify-content: center; gap: .5em; white-space: nowrap; color: var(--ink); } .name > * { flex: none; } .name b { font: italic 500 1em/1.2 "Demuth Town Latin", var(--han); } .name i { font: 400 .72em/1 var(--han); color: var(--soft); font-variant-numeric: oldstyle-nums; } .zh { font: 400 .74em/1.2 var(--han); color: var(--soft); } .zh:empty { display: none; } .name .zh { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .back { display: flex; flex-direction: column; gap: .55em; background: var(--leaf); text-align: start; user-select: text; -webkit-user-select: text; } .back > :first-child { margin-top: auto; } .back > :last-child { margin-bottom: auto; } .back > b { font: italic 600 1.5em/1.15 "Demuth Town Latin", var(--han); } .back .zh { margin-top: -.5em; font-size: 1em; } .back .story { font: 400 1.06em/1.55 var(--han); text-wrap: pretty; } .back .full, .back .where { font-size: .82em; line-height: 1.4; color: var(--soft); } .back .full { margin-top: .4em; } .back .where { margin-top: -.4em; }
 
-#leaf { position: fixed; inset: 0; z-index: 2; padding-bottom: env(safe-area-inset-bottom); overflow: hidden; pointer-events: none; perspective: 2200px; }
+#leaf { position: absolute; inset: 0; z-index: 2; padding-bottom: env(safe-area-inset-bottom); overflow: hidden; pointer-events: none; perspective: 2200px; }
 #leaf .veil, #leaf .paper { position: absolute; left: calc(var(--x) - var(--m)); top: calc(var(--y) - var(--m)); width: calc(var(--w) + 2 * var(--m)); height: calc(var(--h) + var(--m) + var(--foot)); visibility: hidden; }
 #leaf .veil { opacity: 0; box-shadow: 0 0 0 200vmax var(--table); transition: opacity .9s, visibility 0s .9s; } #leaf.held .veil { visibility: visible; opacity: 1; transition: opacity .9s; } #leaf.turned .veil { background: var(--table); }
-#leaf .paper { transform: translateY(75vh) rotate(-3deg); transform-style: preserve-3d; opacity: 0; transition: transform .42s ease-in, opacity .42s, visibility 0s .42s; } #leaf.raised .paper { visibility: visible; transform: none; opacity: 1; transition: transform .6s cubic-bezier(.2, .8, .3, 1), opacity .2s; }
+#leaf .paper { transform: translateY(calc(75 * var(--vh))) rotate(-3deg); transform-style: preserve-3d; opacity: 0; transition: transform .42s ease-in, opacity .42s, visibility 0s .42s; } #leaf.raised .paper { visibility: visible; transform: none; opacity: 1; transition: transform .6s cubic-bezier(.2, .8, .3, 1), opacity .2s; }
 #leaf .front { position: absolute; inset: 0; border: solid rgba(248, 243, 236, .86); border-width: var(--m) var(--m) var(--foot); outline: 1px solid var(--ink); backface-visibility: hidden; transition: border-color .9s; } #leaf.held .front { border-color: var(--leaf); }
 #leaf .opening { position: relative; width: 100%; height: 100%; background: rgba(248, 243, 236, .5) center / 100% 100% no-repeat; box-shadow: 0 0 0 1px rgba(45, 41, 40, .35); transition: background-color .9s; } #leaf.held .opening { background-color: transparent; } #leaf.blank.held .opening { background-color: var(--leaf); } #leaf.open.held .opening { background-color: transparent; transition: none; }
 #leaf canvas { position: absolute; inset: 0; width: 100%; height: 100%; } #leaf .lines { transition: opacity .7s; } #leaf.fitted .lines { opacity: 0; }
 #leaf .name { position: absolute; left: 0; right: 0; bottom: calc(-1 * var(--foot)); height: var(--foot); align-items: center; font-size: min(clamp(15px, calc(var(--foot) * .4), 23px), calc((var(--w) + 2 * var(--m)) * 1.86 / (var(--n) + 5))); }
 #leaf .back { position: absolute; inset: 0; padding: clamp(16px, 6%, 44px); font-size: clamp(14px, calc(var(--h) * .036), 21px); outline: 1px solid var(--ink); backface-visibility: hidden; transform: rotateY(180deg); } #leaf .back a { pointer-events: auto; }
 #leaf.turned .paper { transform: rotateY(180deg); transition: transform .8s cubic-bezier(.4, 0, .3, 1); } #leaf.aside .veil, #leaf.aside .paper { opacity: 0; transition: opacity 1s; }
-#leaf .under { position: absolute; left: 12px; right: 12px; bottom: max(14px, env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: 10px; } #leaf .said { max-width: 720px; padding: 7px 16px 8px; background: var(--paper); font: 400 clamp(16px, 2.1vh, 19px)/1.4 var(--han); text-align: center; text-wrap: balance; white-space: pre-line; } #leaf .said[hidden], #leaf .do:empty { display: none; } #leaf.held .said { background: none; } #leaf.aside .said { background: var(--paper); }
+#leaf .under { position: absolute; left: 12px; right: 12px; bottom: max(14px, env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: 10px; } #leaf .said { max-width: 720px; padding: 7px 16px 8px; background: var(--paper); font: 400 clamp(16px, 2.1 * var(--vh), 19px)/1.4 var(--han); text-align: center; text-wrap: balance; white-space: pre-line; } #leaf .said[hidden], #leaf .do:empty { display: none; } #leaf.held .said { background: none; } #leaf.aside .said { background: var(--paper); }
 #leaf .said.pink { background: #efc9c6; color: #1f5a41; font-style: italic; padding: 12px 22px 13px; box-shadow: 0 0 0 1px rgba(31, 90, 65, .35); }
 .by { display: flex; align-items: baseline; gap: 12px; font: 400 22px/1.3 var(--han); } .by span { white-space: nowrap; } .by input { flex: 1; width: 9em; padding: 2px 4px; border: 0; border-bottom: 1.5px solid var(--ink); border-radius: 0; background: none; color: var(--ink); font: italic 500 1.15em/1.3 var(--han); outline: none; pointer-events: auto; user-select: text; -webkit-user-select: text; } .by input:focus { border-bottom-color: var(--red); }
 .fine { font-size: 14px; color: var(--soft); text-wrap: pretty; } .fine.wrong { color: var(--red); } .signing { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 18px; } .signing .fine { order: 3; width: 0; min-width: 100%; text-align: center; margin: 0; }
 .drawing #sheet { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M2 30l3-9L24 2l6 6L11 27z' fill='%23d9b36a' stroke='%232d2928'/%3E%3Cpath d='M2 30l3-9 6 6z' fill='%23f3ede6' stroke='%232d2928'/%3E%3Cpath d='M2 30l1.4-4.2 2.8 2.8z' fill='%232d2928'/%3E%3C/svg%3E") 2 30, crosshair; }
 
-#book { position: fixed; inset: 0; z-index: 4; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); background: var(--table); } #book[hidden] { display: none; }
+#book { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom)); background: var(--table); } #book[hidden] { display: none; }
 #book .spread { display: grid; grid-template-columns: 1fr 1fr; width: min(1120px, 100%); height: min(760px, 100%); border: 1px solid var(--ink); background: linear-gradient(to right, transparent calc(50% - 34px), rgba(45, 41, 40, .13) 50%, transparent calc(50% + 22px)), var(--paper); }
-#book .page { display: flex; flex-direction: column; min-height: 0; padding: clamp(16px, 3.4vh, 34px) clamp(18px, 3vw, 44px); gap: 12px; } #book .page + .page { border-left: 1px solid rgba(45, 41, 40, .28); } #book:not(.sheets) .page { justify-content: center; gap: 18px; }
-#book h2 { font: 700 clamp(34px, 4.4vw, 54px)/1.05 var(--han); } #book .who { margin-top: -8px; color: var(--soft); max-width: 24em; } #book .tale { font: 400 clamp(17px, 2.5vh, 21px)/1.6 var(--han); max-width: 21em; text-wrap: pretty; } #book .by { margin-top: 26px; } #book .act { align-self: flex-start; }
+#book .page { display: flex; flex-direction: column; min-height: 0; padding: clamp(16px, 3.4 * var(--vh), 34px) clamp(18px, 3vw, 44px); gap: 12px; } #book .page + .page { border-left: 1px solid rgba(45, 41, 40, .28); } #book:not(.sheets) .page { justify-content: center; gap: 18px; }
+#book h2 { font: 700 clamp(34px, 4.4vw, 54px)/1.05 var(--han); } #book .who { margin-top: -8px; color: var(--soft); max-width: 24em; } #book .tale { font: 400 clamp(17px, 2.5 * var(--vh), 21px)/1.6 var(--han); max-width: 21em; text-wrap: pretty; } #book .by { margin-top: 26px; } #book .act { align-self: flex-start; }
 #book header, #book footer { display: flex; align-items: center; gap: 6px 16px; min-height: 32px; font-size: 14px; color: var(--soft); } #book header b { flex: none; font: 700 20px/1.2 var(--han); color: var(--ink); white-space: nowrap; } #book .page.right header { justify-content: flex-end; } #book footer { justify-content: space-between; min-height: 44px; } #book footer .act { align-self: auto; margin-left: auto; }
 #book .cells { flex: 1; min-height: 0; display: grid; grid-auto-rows: 1fr; gap: 14px; justify-items: center; } #book .cell { position: relative; min-height: 0; height: 100%; aspect-ratio: max(var(--a), var(--least, 1.4)); max-width: 100%; margin: auto; padding-bottom: 32px; box-sizing: content-box; cursor: pointer; perspective: 1400px; } #book .cell { height: calc(100% - 32px); }
 #book .card3, #book .face { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.4, 0, .3, 1); } #book .turned .card3 { transform: rotateY(180deg); } #book .face, #book .cell .back { background: var(--leaf); outline: 1px solid var(--rule); backface-visibility: hidden; } #book .cell:hover .face, #book .cell.now .face { outline: 1.5px solid var(--ink); }
@@ -141,23 +144,23 @@ body:not(.touch) .fingers, .touch .keys { display: none !important; } .touch kbd
 #book .turns { display: flex; align-items: center; gap: 4px; margin: 0 -8px; } #book .turns button { display: flex; align-items: center; gap: 3px; min-height: 40px; padding: 0 6px; } #book .turns .link { padding: 0 10px; font-size: 24px; line-height: 1; text-decoration: none; } #book .turns button:disabled { opacity: .25; } #book .turns i { width: 9px; height: 9px; background: var(--leaf); outline: 1px solid var(--rule); } #book .turns i.found, #book .turns i.mine { outline-color: var(--ink); } #book .turns .now { box-shadow: inset 0 -2px var(--ink); }
 #book.hall .page { justify-content: flex-start !important; gap: 10px !important; } #book.hall ul { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; } #book.hall li { display: grid; grid-template-columns: 58px 1fr; align-items: center; gap: 14px; min-height: 0; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.25; } #book.hall { grid-template-rows: minmax(0, 1fr); } #book.hall .spread { grid-template-rows: minmax(0, 1fr); } #book.hall li .pic { position: relative; inset: 0; align-self: stretch; min-height: 0; } #book.hall li .pic img { position: absolute; inset: 0; } #book.hall li .name { justify-content: flex-start; font-size: 16px; } #book.hall li.later { color: var(--soft); } #book.hall li p { margin: 0; } #book.hall a { color: var(--soft); }
 
-#hand { position: fixed; left: max(14px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: auto auto auto; width: max-content; min-width: 326px; background: var(--paper); border: 1px solid var(--ink); transition: opacity .4s; } #hand[hidden] { display: none; } .raising #hand, #hand:has(.leaves:empty) { min-width: 0; }
+#hand { position: absolute; left: max(14px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: auto auto auto; width: max-content; min-width: 326px; background: var(--paper); border: 1px solid var(--ink); transition: opacity .4s; } #hand[hidden] { display: none; } .raising #hand, #hand:has(.leaves:empty) { min-width: 0; }
 #hand > button { display: flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 12px; font-size: 14px; white-space: nowrap; } #hand > button[hidden] { display: none; } #hand > button + button { border-left: 1px solid var(--rule); } #hand button:hover { background: #e4d9cd; } #hand kbd { min-width: 1.6em; height: 1.6em; font-size: 12px; }
 #hand .leaves { display: flex; align-items: flex-end; gap: 9px; grid-column: 1 / -1; width: 0; min-width: 100%; padding: 9px 10px 7px; } #hand .which { grid-column: 1 / -1; width: 0; min-width: 100%; padding: 0 10px 7px; border-bottom: 1px solid var(--rule); font-size: 15px; } #hand .which .name { justify-content: flex-start; } #hand .leaves:empty, #hand .which:empty, .raising #hand .leaves, .raising #hand .which { display: none; } #hand .leaves button { position: relative; flex: none; height: 80px; aspect-ratio: var(--a); background: var(--leaf); outline: 1px solid var(--rule); } #hand .leaves .now { outline: 2px solid var(--red); } #hand .leaves .pic { position: absolute; inset: 3px; overflow: hidden; } #hand .leaves kbd { position: absolute; left: -1px; top: -1px; min-width: 1.45em; height: 1.45em; padding: 0; font-size: 11px; border-color: var(--rule); }
-#note { position: fixed; left: 0; right: 0; top: max(14px, env(safe-area-inset-top)); z-index: 3; width: max-content; max-width: min(440px, calc(100vw - 500px)); margin: 0 auto; padding: 11px 18px 12px; background: var(--paper); border: 1px solid var(--ink); font: 400 18px/1.4 var(--han); text-align: center; text-wrap: balance; } #note[hidden] { display: none; } @media (min-height: 481px) { #note.low { top: auto; bottom: 17vh; } } #note .link { display: block; margin: 5px auto 0; font: 400 14px/1.4 var(--text); }
+#note { position: absolute; left: 0; right: 0; top: max(14px, env(safe-area-inset-top)); z-index: 3; width: max-content; max-width: min(440px, calc(100vw - 500px)); margin: 0 auto; padding: 11px 18px 12px; background: var(--paper); border: 1px solid var(--ink); font: 400 18px/1.4 var(--han); text-align: center; text-wrap: balance; } #note[hidden] { display: none; } @media (min-height: 481px) { #note.low { top: auto; bottom: calc(17 * var(--vh)); } } #note .link { display: block; margin: 5px auto 0; font: 400 14px/1.4 var(--text); }
 .calm #map, .calm #tools, .calm #hand, body:has(#label:not([hidden])) #hand, .calm #hint, .calm .sheetlet, .raising #tools, .raising .sheetlet, .reading #hint { opacity: 0; visibility: hidden; pointer-events: none; } .away #sheet { opacity: 0; transition: opacity .4s; }
 #map .quest { width: 18px; height: 18px; margin: -9px; border: 2.5px solid var(--red); border-radius: 50%; box-shadow: 0 0 0 1.5px var(--paper); } #map .quest[hidden] { display: none; }
-#cover { position: absolute; left: calc(100% + 20px); bottom: -1px; margin: 0; padding: 10px 10px 0; background: #f8f3ec; border: 1px solid var(--ink); } #cover[hidden] { display: none; } #cover img { display: block; height: min(54vh, 460px); max-width: calc(95vw - 520px); object-fit: cover; } #cover .link { display: block; margin: 0 auto; min-height: 40px; font-size: 14px; }
-@media (max-width: 860px) and (min-height: 481px) { #cover { left: -1px; bottom: calc(100% + 14px); } #cover img { height: min(34vh, 300px); max-width: none; } } @media (max-height: 480px) { #cover img { height: calc(100vh - 100px); max-width: calc(95vw - 480px); } }
+#cover { position: absolute; left: calc(100% + 20px); bottom: -1px; margin: 0; padding: 10px 10px 0; background: #f8f3ec; border: 1px solid var(--ink); } #cover[hidden] { display: none; } #cover img { display: block; height: min(54 * var(--vh), 460px); max-width: calc(95vw - 520px); object-fit: cover; } #cover .link { display: block; margin: 0 auto; min-height: 40px; font-size: 14px; }
+@media (max-width: 860px) and (min-height: 481px) { #cover { left: -1px; bottom: calc(100% + 14px); } #cover img { height: min(34 * var(--vh), 300px); max-width: none; } } @media (max-height: 480px) { #cover img { height: calc(100 * var(--vh) - 100px); max-width: calc(95vw - 480px); } }
 #start { margin-right: 10px; } #stroll { min-height: 48px; padding: 0 20px; border: 1px solid var(--ink); font-size: 17px; } #stroll:hover { background: #e4d9cd; } #stroll[hidden] { display: none; }
 /* his words are a letter: it lies beside the sheet, or above it on a page held upright */
-#leaf[data-letter="beside"] .said.pink { position: absolute; left: calc(var(--x) + var(--w) + var(--m) + 14px); bottom: calc(100vh - var(--y) - var(--h) - var(--foot) - 14px); width: min(264px, calc((100vw - var(--w)) / 2 - var(--m) - 38px)); padding: 22px 22px 24px; text-align: start; text-wrap: pretty; line-height: 1.55; box-sizing: border-box; }
+#leaf[data-letter="beside"] .said.pink { position: absolute; left: calc(var(--x) + var(--w) + var(--m) + 14px); bottom: calc(100 * var(--vh) - var(--y) - var(--h) - var(--foot) - 14px); width: min(264px, calc((100vw - var(--w)) / 2 - var(--m) - 38px)); padding: 22px 22px 24px; text-align: start; text-wrap: pretty; line-height: 1.55; box-sizing: border-box; }
 #leaf[data-letter="above"] .said.pink { position: fixed; top: max(14px, env(safe-area-inset-top)); left: 12px; right: 12px; max-width: 400px; margin: 0 auto; padding: 13px 18px 14px; font-size: 15px; text-align: start; text-wrap: pretty; }
 @media (min-width: 780px) and (min-height: 481px) { #leaf .under:has(.signing) { grid-template-columns: auto auto; justify-content: center; align-items: baseline; gap: 0 22px; } #leaf .under:has(.signing) .said { padding: 0; } }      /* the request and the line for the name in one row */
 @media (max-width: 1060px) and (min-height: 481px) { .raising:not(.calm) #leaf .under { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 52px); } #note { top: calc(max(14px, env(safe-area-inset-top)) + 54px); } }      /* over the buttons, not beside them */
 @media (max-height: 610px), (max-width: 700px) {      /* the gallery's list does not fit: it can be pushed up */
   #book.hall .spread { grid-template-rows: none; align-content: start; overflow-y: auto; } #book.hall ul { flex: none; grid-auto-rows: minmax(46px, auto); }
-  #book.hall .page.right { padding-bottom: 72px; } #book.hall footer { position: fixed; right: max(24px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); }
+  #book.hall .page.right { padding-bottom: 72px; } #book.hall footer { position: absolute; right: max(24px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); }
 }
 @media (max-height: 480px) and (min-aspect-ratio: 1/1), (max-width: 700px) {
   #book.hall li .zh { display: none; }
@@ -165,32 +168,34 @@ body:not(.touch) .fingers, .touch .keys { display: none !important; } .touch kbd
 }
 @media (max-width: 700px) {
   #book { padding: 0; } #book .spread { grid-template-columns: 1fr; height: 100%; border: 0; overflow-y: auto; background: var(--paper); align-content: start; } #book:not(.sheets) .spread { align-content: center; } #book .page { flex: none; padding: 14px 20px; } #book .page + .page { border: 0; } #book .page.right header { justify-content: flex-start; } #book .by { margin-top: 8px; }
-  #book .page { min-height: auto; } #book .cells { flex: none; grid-auto-rows: auto; gap: 20px; } #book .cell { width: min(100%, 440px); height: auto; aspect-ratio: 1.12; } #book .cell .back { font-size: clamp(12px, 4.2cqw, 15px); } #book.sheets .spread { display: flex; flex-direction: column; justify-content: flex-start; gap: 14px; padding: 14px 20px calc(78px + env(safe-area-inset-bottom)); box-sizing: border-box; } #book.sheets .page { display: contents; } #book.sheets header { order: -1; flex: none; } #book.sheets .left header { order: -2; } #book.sheets footer { order: 1; flex: none; } #book.sheets .cell.later:not(.none) { width: min(50%, calc(20vh * var(--a))); } #book.hall li { min-height: 62px; }
-  @media (min-aspect-ratio: 1/1) { #book .cell { width: 100%; aspect-ratio: 2.4; } #book .cell .back { font-size: 13px; } }
+  #book .page { min-height: auto; } #book .cells { flex: none; grid-auto-rows: auto; gap: 20px; } #book .cell { width: min(100%, 440px); height: auto; aspect-ratio: 1.12; } #book .cell .back { font-size: clamp(12px, 4.2cqw, 15px); } #book.sheets .spread { display: flex; flex-direction: column; justify-content: flex-start; gap: 14px; padding: 14px 20px calc(78px + env(safe-area-inset-bottom)); box-sizing: border-box; } #book.sheets .page { display: contents; } #book.sheets header { order: -1; flex: none; } #book.sheets .left header { order: -2; } #book.sheets footer { order: 1; flex: none; } #book.sheets .cell.later:not(.none) { width: min(50%, calc(20 * var(--vh) * var(--a))); } #book.hall li { min-height: 62px; }
+  @media (min-aspect-ratio: 1/1) { #book.title .spread { grid-template-columns: 1fr 1fr; } #book .cell { width: 100%; aspect-ratio: 2.4; } #book .cell .back { font-size: 13px; } }
   /* turning and the way back lie at the foot of the page for good, starting over at the end of the book */
-  #book.sheets .left footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1; padding: 8px 20px max(8px, env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--rule); } #book.sheets .turns button { min-width: 44px; min-height: 44px; justify-content: center; } #book.sheets .turns button:not(.link, .now) { display: none; } #book.sheets footer .act { position: fixed; right: 20px; bottom: max(8px, env(safe-area-inset-bottom)); z-index: 2; }
-  #note { top: max(196px, 24vh); max-width: calc(100vw - 32px); font-size: 17px; } #leaf .said { font-size: 16px; }
+  #book.sheets .left footer { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 8px 20px max(8px, env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--rule); } #book.sheets .turns button { min-width: 44px; min-height: 44px; justify-content: center; } #book.sheets .turns button:not(.link, .now) { display: none; } #book.sheets footer .act { position: absolute; right: 20px; bottom: max(8px, env(safe-area-inset-bottom)); z-index: 2; }
+  #note { top: max(196px, 24 * var(--vh)); max-width: calc(100vw - 32px); font-size: 17px; } #leaf .said { font-size: 16px; }
   .signing .fine:not(.wrong) { display: none; } .signing .by { font-size: 19px; gap: 8px; } .signing .by input { width: 7em; } .signing { gap: 8px 14px; } .signing .act { padding: 0 16px; } #stroll, #start { padding: 0 16px; font-size: 16px; }
 }
 @media (max-width: 700px) and (min-height: 481px) {      /* a phone held upright: the buttons lie in a row, the sign stands over them */
-  .sheetlet { max-height: calc(100% - max(14px, env(safe-area-inset-top)) - max(14px, env(safe-area-inset-bottom)) - 118px); } #hand { grid-template-columns: auto auto auto; } #hand > button + button { border-top: 0; border-left: 1px solid var(--rule); } #hint { bottom: max(7vh, calc(max(14px, env(safe-area-inset-bottom)) + 58px)); }
+  .sheetlet { max-height: calc(100% - max(14px, env(safe-area-inset-top)) - max(14px, env(safe-area-inset-bottom)) - 118px); } #hand { grid-template-columns: auto auto auto; } #hand > button + button { border-top: 0; border-left: 1px solid var(--rule); } #hint { bottom: max(7 * var(--vh), calc(max(14px, env(safe-area-inset-bottom)) + 58px)); }
 }
 @media (min-width: 701px) and (max-width: 999px) and (max-aspect-ratio: 1/1) { #hint { bottom: calc(max(14px, env(safe-area-inset-bottom)) + 176px); } }      /* a tablet held upright: the sign stands over the sheets in hand */
 @media (min-width: 701px) and (max-height: 480px) and (min-aspect-ratio: 1/1) {      /* the book on a phone held sideways: two sheets beside each other on a page, and what is turned over lies across both */
   #book .cells { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; align-items: center; gap: 10px; } 
-  #book .cell { width: 100%; height: calc(100vh - 146px); aspect-ratio: auto; } #book .cell:only-child { grid-column: 1 / -1; width: min(100%, calc(140vh - 170px)); } #book .cell.turned { z-index: 1; } 
+  #book .cell { width: 100%; height: max(96px, calc(100 * var(--vh) - 150px)); aspect-ratio: auto; } #book .cell:only-child { grid-column: 1 / -1; width: min(100%, calc(140 * var(--vh) - 170px)); } #book .cell.turned { z-index: 1; } 
   #book .cell .back { font-size: clamp(12px, 5.4cqh, 14px); padding: 6px 16px; gap: 2px; } #book .back .story { line-height: 1.42; } #book .back > b { font-size: 1.35em; } #book .cell .face .name { font-size: clamp(11.5px, 205cqw / var(--n), 14px); } #book .cell:first-child:not(:only-child) .back { left: calc(-100% - 10px); } #book .cell + .cell .back { right: calc(-100% - 10px); }
 }
 @media (min-width: 701px) and (min-height: 481px) and (max-height: 719px) { #book .cell { --least: 1.9; } #book .cell .back { padding: 6px 16px; gap: 3px; } }      /* a low window: broader sheets, for the same story in fewer lines */
 @media (max-width: 999px) and (max-height: 599px) and (max-aspect-ratio: 1/1) { .raising #map { opacity: 0; visibility: hidden; } }      /* a small page held upright: the sheet needs the room */
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {      /* a phone held sideways: words on the left of the sheet, the button on the right */
   #leaf .under { left: 0; right: 0; top: 0; bottom: 0; grid-template-columns: minmax(0, 1fr) calc(var(--w) + 2 * var(--m) + 20px) minmax(0, 1fr); align-items: center; gap: 0; } #leaf .signing .by { flex-wrap: wrap; justify-content: center; font-size: 17px; gap: 2px 10px; } #leaf .signing .by input { flex: none; width: 7.5em; } #leaf .said { grid-column: 1; padding: 8px 12px; font-size: 14px; margin-left: max(8px, env(safe-area-inset-left)); } #leaf .said.pink { padding: 9px 12px; font-size: 13px; } .raising #leaf:not(.held) .said { align-self: start; margin-top: calc(max(8px, env(safe-area-inset-top)) + 138px); } #leaf { --more: clamp(0px, calc((100vw - var(--w)) / 2 - var(--m) - 165px), 64px); } #leaf .back { left: calc(-1 * var(--more)); right: calc(-1 * var(--more)); padding: 10px 18px; font-size: clamp(12px, calc(var(--h) * .05), 14px); } #leaf .do { grid-column: 3; grid-row: 1; justify-self: end; margin-right: max(8px, env(safe-area-inset-right)); max-width: calc((100vw - var(--w)) / 2 - var(--m) - var(--more) - 18px); } #leaf .act { padding: 6px 16px; line-height: 1.2; text-align: center; text-wrap: balance; } #leaf .act kbd { display: none; }
-  #book { padding: 6px max(8px, env(safe-area-inset-right)) 6px max(8px, env(safe-area-inset-left)); } #book .page { padding: 8px 14px; gap: 6px; } #book:not(.sheets) .page { gap: 8px; } #book .tale { font-size: 15px; line-height: 1.5; } #book .by { margin-top: 4px; font-size: 18px; } #book h2 { font-size: 28px; } #book .who { margin-top: 0; font-size: 13px; } #book header { font-size: 12px; line-height: 1.25; gap: 10px; min-height: 30px; } #book header b { font-size: 17px; } #note { top: max(8px, env(safe-area-inset-top)); left: 124px; right: 252px; max-width: calc(100vw - 376px); font-size: 15px; padding: 7px 14px; }
+  #book { padding: 6px max(8px, env(safe-area-inset-right)) max(6px, calc(env(safe-area-inset-bottom) - 10px)) max(8px, env(safe-area-inset-left)); grid-template-rows: minmax(0, 1fr); }
+  #book:not(.hall) .spread { overflow: hidden auto; grid-template-rows: minmax(100%, auto); } #book:not(.hall) .page { min-height: auto; } #book.sheets footer { position: sticky; bottom: 0; z-index: 2; background: linear-gradient(to right, transparent, var(--paper) 10px calc(100% - 22px), transparent); } #book.title .act { position: sticky; bottom: 0; }      /* lower still: the pages can be pushed up, and the way on stays in sight */
+  #book .page { padding: 8px 14px; gap: 6px; } #book:not(.sheets) .page { gap: 8px; } #book .tale { font-size: 15px; line-height: 1.5; } #book .by { margin-top: 4px; font-size: 18px; } #book h2 { font-size: 28px; } #book .who { margin-top: 0; font-size: 13px; } #book header { font-size: 12px; line-height: 1.25; gap: 10px; min-height: 30px; } #book header b { font-size: 17px; } #note { top: max(8px, env(safe-area-inset-top)); left: 124px; right: 252px; max-width: calc(100vw - 376px); font-size: 15px; padding: 7px 14px; }
   #hand > button { height: 40px; min-width: 66px; font-size: 13px; } body:has(.sheetlet:not([hidden])) #hand { visibility: hidden; }
 }
 @media (max-height: 480px) and (max-width: 880px) and (min-aspect-ratio: 1/1) { #hint { flex-direction: column; gap: 0; padding: 5px 10px 6px; } #hint b { font-size: 15px; } }      /* between the walker and the buttons */
 /* ---- the map of the whole town (src/atlas.js) */
-#atlas { position: fixed; inset: 0; z-index: 5; overflow: hidden; background: #f0e8e3; touch-action: none; cursor: grab; outline: none; animation: unfold .25s; } #atlas[hidden] { display: none; } #atlas:active { cursor: grabbing; } @keyframes unfold { from { opacity: 0; } }
+#atlas { position: absolute; inset: 0; z-index: 5; overflow: hidden; background: #f0e8e3; touch-action: none; cursor: grab; outline: none; animation: unfold .25s; } #atlas[hidden] { display: none; } #atlas:active { cursor: grabbing; } @keyframes unfold { from { opacity: 0; } }
 #atlas canvas { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .35s; will-change: transform; } #atlas canvas.dry { opacity: 1; } #atlas .marks { position: absolute; inset: 0; pointer-events: none; }
 #atlas .marks > * { position: absolute; left: 0; top: 0; } #atlas .marks b { padding: 0 6px 1px; background: rgba(243, 237, 230, .9); font: 700 16px/1.35 var(--han); white-space: nowrap; opacity: 0; transition: opacity .2s; } #atlas .marks b.on { opacity: 1; } #atlas .marks b.seen { color: var(--soft); }
 #atlas .marks b.street { background: none; font-style: italic; color: var(--soft); text-shadow: 0 0 2px #f0e8e3, 0 0 3px #f0e8e3, 0 0 4px #f0e8e3, 0 0 6px #f0e8e3; } #atlas .marks b:lang(zh) { font-style: normal; } #atlas .marks b.street:lang(zh) { letter-spacing: .25em; } #atlas .marks b.down, #atlas .marks b.upright { transform-origin: 0 0; } #atlas .marks b.upright { padding: 6px 0; writing-mode: vertical-rl; }
@@ -7969,7 +7974,25 @@ function createHaste(game) {
 }
 return { createHaste };
 })();
-const $68 = (() => { // src/puzzle/keepsake.js
+const $66 = (() => { // src/page.js
+
+function fitPage() {
+  const root = document.documentElement, seen = window.visualViewport; let wide = 0, high = 0;
+  if (navigator.standalone) return;                       // opened from the home screen there are no bars: 1vh is right, and the measures come late
+  const typing = () => /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName) && matchMedia('(pointer: coarse)').matches;
+  function measure(e) {
+    if (typing() && innerWidth === wide) return;            // the keyboard lies over the page and does not push it together
+    const h = Math.round(Math.min(innerHeight, seen?.height * seen?.scale || Infinity)); if (h < 1 || (h === high && innerWidth === wide)) return;
+    wide = innerWidth; high = h; root.style.setProperty('--vh', `${h / 100}px`); if (e?.type !== 'resize' || e.target !== window) dispatchEvent(new Event('resize'));
+  }
+  const soon = (e) => { measure(e); for (const ms of [120, 400, 900]) setTimeout(measure, ms); };
+  addEventListener('resize', measure); seen?.addEventListener('resize', measure); for (const type of ['orientationchange', 'pageshow', 'fullscreenchange']) addEventListener(type, soon);
+  addEventListener('focusout', () => setTimeout(() => { if (typing()) return; scrollTo(0, 0); document.body.scrollTop = 0; soon(); }, 60));       // Safari has pushed the page up for the keyboard
+  soon();
+}
+return { fitPage };
+})();
+const $69 = (() => { // src/puzzle/keepsake.js
 const { say } = $34;
 const T = {
   after: (name) => ({ en: `After Charles Demuth. Drawn${name ? ` by ${name}` : ''} in the game “Demuth’s Town”.`, zh: `仿 Charles Demuth。${name ? `${name} 画于` : '画于'}游戏《德缪斯的小镇》。` }),
@@ -7993,7 +8016,7 @@ async function takeHome(url, sheet, name) {
 }
 return { takeHome };
 })();
-const $69 = (() => { // src/puzzle/leaf.js
+const $70 = (() => { // src/puzzle/leaf.js
 const { put } = $34;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const el = (tag, cls, parent, words) => { const e = document.createElement(tag); if (cls) e.className = cls; if (words) put(e, words); if (parent) parent.append(e); return e; };
@@ -8049,7 +8072,7 @@ function createLeaf(root, corner) {      // corner: the small map, which a page 
 }
 return { el, titled, backOf, thin, createLeaf };
 })();
-const $70 = (() => { // src/puzzle/sheets.js
+const $71 = (() => { // src/puzzle/sheets.js
 
 const EYE = 1.7;               // from the ground to the painter's eye, in metres
 const SHEETS = [
@@ -8310,7 +8333,7 @@ function apart({ at, look }, [x, y, z], yaw) {
 }
 return { EYE, SHEETS, LAST, TOWN, BLANK, byId, placeOf, apart };
 })();
-const $71 = (() => { // src/puzzle/state.js
+const $72 = (() => { // src/puzzle/state.js
 
 const KEY = 'demuth.sketchbook', PICTURE = 'demuth.sheet.', LETTERS = 12, ROOM = 1.5e5;       // ROOM: letters that a page of his own takes at most, with some to spare
 const store = (fn) => { try { return fn(localStorage); } catch { return null; } };       // some frames keep nothing: then it lasts as long as the page
@@ -8334,13 +8357,13 @@ function openState(last) {
 }
 return { clean, openState };
 })();
-const $67 = (() => { // src/puzzle/album.js
+const $68 = (() => { // src/puzzle/album.js
 const { PALETTE } = $6;
 const { put, say } = $34;
-const { takeHome } = $68;
-const { backOf, el, titled } = $69;
-const { BLANK } = $70;
-const { clean } = $71;
+const { takeHome } = $69;
+const { backOf, el, titled } = $70;
+const { BLANK } = $71;
+const { clean } = $72;
 const T = {
   tale: { en: 'You found this sketchbook on the pier. The colour is gone, and only the pencil lines are left. Each sheet says what it is. Find the place in town, hold the sheet up, and the colour comes back.', zh: '你在码头上捡到这本画册。颜色褪光了，只剩铅笔线，每张下面印着标题。在镇上找到那个地方，把画稿举起来，颜色就会回来。' },
   real: { en: 'The sketchbook is made up for this game. The painter and his paintings are real.', zh: '画册是游戏里编的，画家和这些画都是真的。' },
@@ -8447,7 +8470,7 @@ function createAlbum(root, { state, sheets, last, town, hand, drawing, again, pi
 }
 return { createAlbum };
 })();
-const $72 = (() => { // src/puzzle/sign.js
+const $73 = (() => { // src/puzzle/sign.js
 const { drawText, textWidth } = $4;
 async function signature(canvas, [, , w, h], { x: end, size: high }, names, wait, rub) {
   const k = Math.min(2, devicePixelRatio || 1) * 1.25, size = w * high * k, g = canvas.getContext('2d'); canvas.width = w * k; canvas.height = h * k; canvas.className = 'signature';
@@ -8463,7 +8486,7 @@ async function signature(canvas, [, , w, h], { x: end, size: high }, names, wait
 }
 return { signature };
 })();
-const $73 = (() => { // src/puzzle/ways.js
+const $74 = (() => { // src/puzzle/ways.js
 
 function createWays({ game, wait, crop }) {
   const { draft } = game;
@@ -8497,16 +8520,16 @@ function createWays({ game, wait, crop }) {
 }
 return { createWays };
 })();
-const $66 = (() => { // src/puzzle/index.js
+const $67 = (() => { // src/puzzle/index.js
 const { between } = $7;
 const { put, say } = $34;
-const { createAlbum } = $67;
-const { createLeaf, el, thin, titled } = $69;
-const { BLANK, EYE, LAST, SHEETS, TOWN, apart, byId, placeOf } = $70;
-const { takeHome } = $68;
-const { openState } = $71;
-const { signature } = $72;
-const { createWays } = $73;
+const { createAlbum } = $68;
+const { createLeaf, el, thin, titled } = $70;
+const { BLANK, EYE, LAST, SHEETS, TOWN, apart, byId, placeOf } = $71;
+const { takeHome } = $69;
+const { openState } = $72;
+const { signature } = $73;
+const { createWays } = $74;
 const ELEVATOR = [13, 20, -98];                            // where everybody looks when the lights come
 const RAISE = 0.7, LOWER = 0.5;                            // seconds until the lens is at the walker's eyes, and back behind him
 const ENOUGH = 0.6, RAD = Math.PI / 180;                   // the share of the last sheet that the player rubs out; the rest comes by itself
@@ -8774,13 +8797,15 @@ const { createAtlas } = $33;
 const { createAudio } = $35;
 const { createMinimap } = $64;
 const { createHaste } = $65;
-const { createSketchbook } = $66;
+const { fitPage } = $66;
+const { createSketchbook } = $67;
 const { lang, put, setLang } = $34;
 const PARTS = [[4, '凌晨'], [7, '清晨'], [9, '早上'], [12, '上午'], [18, '下午'], [21, '黄昏'], [24, '夜里']];
 const spoken = (h) => h === 0 ? { en: 'midnight', zh: '午夜' } : h === 12 ? { en: 'noon', zh: '正午' } : { en: `${(h + 11) % 12 + 1} ${h < 12 ? 'am' : 'pm'}`, zh: `${PARTS.find(([to]) => h < to)[1]} ${(h + 11) % 12 + 1} 点` };
 const HIDE = { en: 'Hide', zh: '隐藏' }, SHOW = { en: 'Show', zh: '显示' };
 async function boot({ scene, sounds, query = new URLSearchParams() }) {
   const $ = (id) => document.getElementById(id), show = (el, on) => { el.hidden = !on; }, manual = query.has('manual');
+  fitPage();
   const title = $('title'), start = $('start'), hint = $('hint'), label = $('label'), tools = $('tools'), moods = $('moods'), help = $('help'), stick = $('stick');
   if (matchMedia('(pointer: coarse)').matches) document.body.classList.add('touch');
   addEventListener('pointerdown', (e) => { document.body.classList.toggle('touch', e.pointerType === 'touch'); }, true);
@@ -8887,7 +8912,7 @@ async function boot({ scene, sounds, query = new URLSearchParams() }) {
 }
 return { boot };
 })();
-const $75 = (() => { // town/kit.js
+const $76 = (() => { // town/kit.js
 
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const unit = v => { const l = Math.hypot(...v) || 1; return v.map(e => e / l); };
@@ -9076,7 +9101,7 @@ class Kit {
 function flat(fn) { const k = new Kit(); fn(k); return { faces: k.faces, lines: k.lines }; }
 return { Kit, flat };
 })();
-const $76 = (() => { // town/plan.js
+const $77 = (() => { // town/plan.js
 
 const frame = (ox, oz, px, pz, deg) => {
   const r = deg * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
@@ -9088,7 +9113,7 @@ const pier = frame(0, 0, 0, 0, -16);            // straight out to sea along x =
 const north = frame(2, -44.5, 0, -43, -12);     // Main Street along x = 0, z -43..-80, elevator at -98
 return { pier, north };
 })();
-const $78 = (() => { // town/day.js
+const $79 = (() => { // town/day.js
 
 const SUN = { rise: 5, set: 20 };
 const LIGHTS = {
@@ -9141,7 +9166,7 @@ const isOpen = (shop, h) => !!SHOPS[shop] && within(SHOPS[shop], h);
 const bustle = h => { const all = Object.values(CROWD); return all.reduce((s, l) => s + level(l, h), 0) / all.length; };
 return { SUN, LIGHTS, SHOPS, CROWD, UMBRELLA, EVENTS, within, level, crowd, isOpen, bustle };
 })();
-const $79 = (() => { // town/shops.js
+const $80 = (() => { // town/shops.js
 
 const rect = (k, x0, y0, x1, y1, z, c, o = {}) => k.face([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], c, { layer: 1, ...o });
 const E = 0.012, rnd = v => { const s = Math.sin(v * 91.7 + 1.3) * 43758.5453; return s - Math.floor(s); };
@@ -9209,10 +9234,10 @@ function barrow(k, cloth, load) {
 }
 return { goods, tilted, arched, barrow };
 })();
-const $77 = (() => { // town/parts.js
-const { Kit, flat } = $75;
-const { SHOPS } = $78;
-const { goods } = $79;
+const $78 = (() => { // town/parts.js
+const { Kit, flat } = $76;
+const { SHOPS } = $79;
+const { goods } = $80;
 const E = 0.012; // ruled lines and lettering stand this far off their wall
 const rnd = v => { const s = Math.sin(v * 127.1 + 3.3) * 43758.5453; return s - Math.floor(s); };
 function rect(k, x0, y0, x1, y1, z, c, o = {}) {
@@ -9635,7 +9660,7 @@ function fence(k, x0, z0, x1, z1, h = 2.4, c = 'ash', o = {}) {
 }
 return { rect, win, bars, panes, arch, winGrid, shopfront, awning, chimney, gableRoof, building, waterTower, ladder, ironStair, door, board, clapboard, bricks, patchwork, lattice, guyPole, smokestack, stairs, plume, horn, lobes, smother, tree, lamp, cupLamp, bracket, pole, fence };
 })();
-const $81 = (() => { // town/closeups/paint.js
+const $82 = (() => { // town/closeups/paint.js
 const { drawText, textWidth } = $4;
 const W = 1600, H = 1000;
 const TAU = Math.PI * 2, clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, mix = (a, b, t) => a + (b - a) * t;
@@ -9844,8 +9869,8 @@ function band(pts, w, n = 10) {
 }
 return { textWidth, W, H, random, waitedFor, Sheet, curve, ellipse, place, leaf, petals, band };
 })();
-const $82 = (() => { // town/closeups/calla.js
-const { Sheet, band, curve, random } = $81;
+const $83 = (() => { // town/closeups/calla.js
+const { Sheet, band, curve, random } = $82;
 const CREAM = '#f4eedc', INK = '#1c2430', L = -3000, E = 4600, back = l => l.slice().reverse(), mix = (a, b, t) => a + (b - a) * t;
 const BOX = [309, 69, 1291, 931];
 const STEMS = {
@@ -9906,8 +9931,8 @@ const $default = function (w, h) {
 }
 return { default: $default, BOX, STEMS, LEAF, FOLD, LEAFRIB, BLUE, BLUERIB, BUD, FAR, TAIL, NEAR, THROAT, GOLD, GOLD2, HULL, RIM, WALL, SWELL, CREST };
 })();
-const $83 = (() => { // town/closeups/flowers.js
-const { Sheet, band, curve, random } = $81;
+const $84 = (() => { // town/closeups/flowers.js
+const { Sheet, band, curve, random } = $82;
 const PAPER = '#efeae0', RED = '#d45b43', ORANGE = '#de6e47', ROSE = '#e0907b', DEEP = '#ab4a39', DULL = '#a4705c', BLACK = '#2a2224', OLIVE = '#847a48', GREEN = '#78735a', SLATE = '#5e6052';
 const BOX = [230, 60, 1410, 960];      // what the opening shows; town/stands.js sets the real things out by it
 const $default = function (w, h) {
@@ -10036,8 +10061,8 @@ const $default = function (w, h) {
 }
 return { default: $default, BOX };
 })();
-const $84 = (() => { // town/closeups/fruit.js
-const { Sheet, curve, ellipse, random } = $81;
+const $85 = (() => { // town/closeups/fruit.js
+const { Sheet, curve, ellipse, random } = $82;
 function torn(x, y, a, b, deg, seed, rough = 0.2) {
   const R = random(seed), n = 44, t = deg * Math.PI / 180, out = [];
   for (let i = 0; i < n; i++) { const q = i / n * Math.PI * 2, p = 0.62, u = Math.sign(Math.cos(q)) * Math.abs(Math.cos(q)) ** p * a, v = Math.sign(Math.sin(q)) * Math.abs(Math.sin(q)) ** p * b, k = 1 - rough * R() * (i % 3 ? 1 : 1.7); out.push([x + (u * Math.cos(t) - v * Math.sin(t)) * k, y + (u * Math.sin(t) + v * Math.cos(t)) * k]); }
@@ -10105,8 +10130,8 @@ const $default = function (w, h) {
 }
 return { default: $default, BOX };
 })();
-const $85 = (() => { // town/closeups/umbrella.js
-const { Sheet, band, curve, ellipse, place } = $81;
+const $86 = (() => { // town/closeups/umbrella.js
+const { Sheet, band, curve, ellipse, place } = $82;
 const BOX = [225, 80, 1395, 940];      // what the opening shows; town/stands.js sets the real things out by it
 const $default = function (w, h) {
   const s = new Sheet(w, h, { seed: 8, paper: '#e8dfd6', box: BOX });
@@ -10183,8 +10208,8 @@ const $default = function (w, h) {
 }
 return { default: $default, BOX };
 })();
-const $87 = (() => { // town/closeups/flat.js
-const { Sheet } = $81;
+const $88 = (() => { // town/closeups/flat.js
+const { Sheet } = $82;
 const EPS = 1e-6, THIN = 2.6, ROUND = 1.2, cross = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
 const area = (p) => { let s = 0; for (let i = 1; i < p.length - 1; i++) s += cross(p[0], p[i], p[i + 1]); return s / 2; }, turned = (p) => area(p) < 0 ? p.slice().reverse() : p;
 const inside = (p, q) => {
@@ -10277,8 +10302,8 @@ class Cut extends Sheet {
 }
 return { parts, Cut };
 })();
-const $86 = (() => { // town/gist.js
-const { Cut } = $87;
+const $87 = (() => { // town/gist.js
+const { Cut } = $88;
 const { PALETTE, hexRgb, labOf } = $6;
 const TALL = 1.96, EYE = 1.7;
 const ZOOM = 0.2;
@@ -10297,10 +10322,10 @@ function hang(b, pieces, x, y, z, { layer = 3, step = 0.25, glow = 'night', ...o
 }
 return { TALL, EYE, tone, gist, hang };
 })();
-const $88 = (() => { // town/still.js
-const { parts } = $87;
-const { Sheet } = $81;
-const { EYE, tone } = $86;
+const $89 = (() => { // town/still.js
+const { parts } = $88;
+const { Sheet } = $82;
+const { EYE, tone } = $87;
 const hue = (c) => c[0] === '#' ? tone(c) : c;
 const T = Math.tan(17 * Math.PI / 180);
 function lens(a, box, mid, { off = 3.2, through = (p) => p, size = 1 } = {}) {
@@ -10360,15 +10385,15 @@ function tube(k, pts, r, c, { sides = 6, ...o } = {}) {
 }
 return { lens, hull, swell, lay, stripe, slip, card, tube };
 })();
-const $80 = (() => { // town/stands.js
-const { ellipse } = $81;
-const { BOX: CALLA } = $82;
-const { BOX: POPPIES } = $83;
-const { BOX: FRUIT } = $84;
-const { BOX: WOMEN } = $85;
-const { UMBRELLA } = $78;
-const { EYE } = $86;
-const { card, lens, tube } = $88;
+const $81 = (() => { // town/stands.js
+const { ellipse } = $82;
+const { BOX: CALLA } = $83;
+const { BOX: POPPIES } = $84;
+const { BOX: FRUIT } = $85;
+const { BOX: WOMEN } = $86;
+const { UMBRELLA } = $79;
+const { EYE } = $87;
+const { card, lens, tube } = $89;
 const held = { flags: ['painted', 'plain'] }, all = (c) => ({ f: c, b: c, l: c, r: c, t: c, u: c }), rnd = (v) => { const s = Math.sin(v * 91.7 + 1.3) * 43758.5453; return s - Math.floor(s); };
 const FRUITS = [1.85, 1.32], FLOWERS = [1.6, 1.56];
 const NIGHT = { glow: 'night' }, PLAIN = { flags: ['painted', 'plain'], ...NIGHT }, GREEN = '#7f9a5c';
@@ -10497,8 +10522,8 @@ function friends(town) {
 }
 return { FRUITS, FLOWERS, fruitLoad, flowerLoad, LILIES, flowerStall, APART, STROLL, friends };
 })();
-const $90 = (() => { // town/closeups/anchor.js
-const { Sheet, band, curve, ellipse, place, random } = $81;
+const $91 = (() => { // town/closeups/anchor.js
+const { Sheet, band, curve, ellipse, place, random } = $82;
 const WHITE = '#f6f5f1', INK = '#2a201c', L = -3000, E = 4600;
 const $default = (w, h) => picture('ROPE', w, h);
 const dove = (w, h) => picture('DOVE', w, h);
@@ -10643,8 +10668,8 @@ function gist(g, friend) {
 }
 return { default: $default, dove, STREET, BOX, gist };
 })();
-const $91 = (() => { // town/closeups/barber.js
-const { Sheet, band, curve, ellipse, place, random } = $81;
+const $92 = (() => { // town/closeups/barber.js
+const { Sheet, band, curve, ellipse, place, random } = $82;
 const LETTERS = {
   B: [0.494, [[0, 0], [0.472, -0.003, 0.13], [0.468, 0.458, 0.07], [0.412, 0.474], [0.49, 0.492, 0.07], [0.494, 1.002, 0.15], [0.004, 1]], [[0.17, 0.15], [0.306, 0.148, 0.05], [0.305, 0.4, 0.05], [0.17, 0.4]], [[0.17, 0.55], [0.32, 0.55, 0.05], [0.322, 0.824, 0.055], [0.17, 0.824]]],
   A: [0.56, [[0.172, 0], [0.388, -0.002], [0.56, 1], [0.386, 1], [0.352, 0.778], [0.203, 0.778], [0.172, 1], [0, 1]], [[0.224, 0.62], [0.33, 0.62], [0.29, 0.21], [0.268, 0.21]]],
@@ -10740,8 +10765,8 @@ function gist(g, friend) {
 }
 return { default: $default, duncan, STREET, BOX, gist };
 })();
-const $93 = (() => { // town/closeups/mask.js
-const { Sheet, band, curve, place, random } = $81;
+const $94 = (() => { // town/closeups/mask.js
+const { Sheet, band, curve, place, random } = $82;
 const LETTERS = {
   E: [0.66, [[0, 0], [0.655, 0], [0.655, 0.225], [0.245, 0.225], [0.245, 0.385], [0.475, 0.385], [0.475, 0.595], [0.245, 0.595], [0.245, 0.772], [0.67, 0.772], [0.67, 1], [0, 1]]],
   L: [0.6, [[0, 0], [0.245, 0], [0.245, 0.77], [0.61, 0.77], [0.61, 1], [0, 1]]],
@@ -10871,9 +10896,9 @@ function words(b, friend) {
 }
 return { default: $default, love, mask, STREET, BOX, gist, words };
 })();
-const $92 = (() => { // town/closeups/bottle.js
-const { mask } = $93;
-const { Sheet, band, curve, ellipse, place, random, textWidth } = $81;
+const $93 = (() => { // town/closeups/bottle.js
+const { mask } = $94;
+const { Sheet, band, curve, ellipse, place, random, textWidth } = $82;
 const INK = '#1d1a18', mid = (p, q, u) => [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u], back = l => l.slice().reverse();
 const IVY = {
   front: { cut: [0, 15], rib: [[0.03, -0.3], [-0.01, -0.7]], p: [[0, 0, 1], [-0.1, 0.1], [-0.3, 0.16], [-0.52, 0.1], [-0.66, -0.04, 1], [-0.58, -0.2], [-0.42, -0.3], [-0.4, -0.38], [-0.56, -0.5], [-0.64, -0.68], [-0.6, -0.84, 1], [-0.42, -0.8], [-0.26, -0.72], [-0.18, -0.76], [-0.12, -0.94], [0.04, -1.12, 1], [0.14, -0.98], [0.18, -0.8], [0.3, -0.74], [0.48, -0.8], [0.68, -0.74, 1], [0.62, -0.54], [0.48, -0.4], [0.5, -0.3], [0.64, -0.16], [0.66, 0.02, 1], [0.46, 0.1], [0.26, 0.14], [0.08, 0.08]] },
@@ -11036,8 +11061,8 @@ function gist(g, friend) {
 }
 return { default: $default, longhi, STREET, words, BOX, gist };
 })();
-const $94 = (() => { // town/closeups/eggplant.js
-const { Sheet, band, curve, ellipse, random } = $81;
+const $95 = (() => { // town/closeups/eggplant.js
+const { Sheet, band, curve, ellipse, random } = $82;
 const X = 473, Y = 16, U = 0.633, L = -4200, E = 5200;
 const at = ([x, y]) => [X + x * U, Y + y * U], BOX = [440, 30, 1160, 970];
 const $default = (w, h) => picture(false, w, h);
@@ -11279,8 +11304,8 @@ function picture(bare, w, h) {
 }
 return { default: $default, at, BOX, bare };
 })();
-const $95 = (() => { // town/closeups/fish.js
-const { Sheet, band, curve, ellipse, place, random } = $81;
+const $96 = (() => { // town/closeups/fish.js
+const { Sheet, band, curve, ellipse, place, random } = $82;
 const BACK = [[0, 0.002], [0.016, -0.014], [0.045, -0.031], [0.085, -0.05], [0.135, -0.068], [0.19, -0.08], [0.225, -0.088], [0.3, -0.096], [0.4, -0.098], [0.5, -0.093], [0.6, -0.08], [0.7, -0.061], [0.79, -0.039], [0.86, -0.021], [0.91, -0.012]];
 const BELLY = [[0.91, 0.012], [0.855, 0.022], [0.77, 0.044], [0.67, 0.07], [0.57, 0.091], [0.46, 0.105], [0.35, 0.108], [0.26, 0.1], [0.2, 0.09], [0.15, 0.076], [0.1, 0.059], [0.055, 0.041], [0.022, 0.026], [0.004, 0.013]];
 const at = (list, u) => { let i = 1; while (i < list.length - 1 && list[i][0] < u) i++; const [a, b] = list[i - 1], [c, d] = list[i]; return b + (d - b) * (u - a) / (c - a); };
@@ -11422,8 +11447,8 @@ function gist(g) {
 }
 return { default: $default, STREET, BOX, gist };
 })();
-const $96 = (() => { // town/closeups/plant.js
-const { Sheet, band, curve, ellipse, random } = $81;
+const $97 = (() => { // town/closeups/plant.js
+const { Sheet, band, curve, ellipse, random } = $82;
 const INK = '#2a1c18', RED = '#d9322d', FAR = 4600, SKIN = ['#2d211c', '#3f342a'];
 const soft = (x0, y0, x1, y1, r) => [[x1 - r, y0 + r, -90], [x1 - r, y1 - r, 0], [x0 + r, y1 - r, 90], [x0 + r, y0 + r, 180]].flatMap(([x, y, a]) => ellipse(x, y, r, r, 0, a, a + 90, 5));
 const LETTERS = {
@@ -11579,8 +11604,8 @@ function gist(g, friend) {
 }
 return { default: $default, okeeffe, STREET, BOX, gist };
 })();
-const $97 = (() => { // town/closeups/samples.js
-const { Sheet, band, curve, ellipse, place, random } = $81;
+const $98 = (() => { // town/closeups/samples.js
+const { Sheet, band, curve, ellipse, place, random } = $82;
 const BLUE = '#7395b2', SKY = '#b3c6d3', NAVY = '#5b6a80', ROSE = '#d598a2', RED = '#b9615c', GREEN = '#7d9f83', MINT = '#b5cdb5', STRAW = '#e2d397', OCHRE = '#b99c62', SOOT = '#5a5657', LEAD = '#524e4a';
 const $default = function (w, h) {
   const s = new Sheet(w, h, { seed: 7, paper: '#ece6da', box: [255, 90, 1345, 925] }), R = random(29), j = n => (R() - 0.5) * 2 * n;
@@ -11661,8 +11686,8 @@ function gist(g) {
 }
 return { default: $default, BOX, STREET, gist };
 })();
-const $98 = (() => { // town/closeups/window.js
-const { Sheet, band, curve, ellipse, random } = $81;
+const $99 = (() => { // town/closeups/window.js
+const { Sheet, band, curve, ellipse, random } = $82;
 const PAPER = '#efe9de', GROUND = '#dcb57c', RED = '#d1503f', DARK = '#b03d35', GOLD = '#e0a02a', OLIVE = '#66633f', MOSS = '#7d7a4e', DEEP = '#3f4130', BLUE = '#5e9dbd', SNOW = '#f3f1ec', POT = '#7c879b', EARTH = '#3a2c27';
 const LOBE = [[716, 115], [691, 137], [675, 169], [664, 217], [664, 258], [675, 289], [696, 306], [720, 299], [741, 278], [754, 252], [761, 217], [758, 176], [747, 145], [729, 124]], HOOD = [[645, 67, 1], [662, 74], [681, 89], [727, 79], [777, 86], [816, 108], [838, 148], [844, 193], [834, 226], [812, 245], [786, 255], [766, 252, 1], [772, 208], [765, 163], [747, 130], [720, 111], [696, 106], [675, 101], [657, 89]];
 const SPADIX = [[763, 265], [764, 225], [759, 181], [746, 148], [727, 124], [705, 113], [684, 117], [664, 137], [642, 154], [622, 163], [611, 153], [606, 130], [599, 104], [591, 80]], STEM = [[763, 258], [748, 317], [725, 382], [698, 445], [671, 501], [656, 555], [651, 610], [651, 666]], ARCH = [[653, 631], [659, 566], [677, 523], [705, 497], [740, 486], [777, 499]];
@@ -11798,8 +11823,8 @@ const HAND = {
 };
 return { default: $default, hartley, STREET, BOX, gist };
 })();
-const $100 = (() => { // town/closeups/figures.js
-const { curve, ellipse, place } = $81;
+const $101 = (() => { // town/closeups/figures.js
+const { curve, ellipse, place } = $82;
 const ring = (x, y, rx, ry, a, b) => [ellipse(x, y, rx, ry, 0, 0, 360, 64), ellipse(x, y, a, b, 0, 0, 360, 48)], ball = (x, y, r = 0.09) => ellipse(x, y, r, r, 0, 0, 360, 24), box = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 const stroke = (pts, w) => {
   const c = curve(pts, false), v = curve(w.map((b, i) => [i, b]), false).map((q) => q[1]), a = [], b = [];
@@ -11836,9 +11861,9 @@ function drawFigures(s, n, x, y, size, { deg = 0, crop, fat = 0, ...o } = {}) {
 }
 return { figuresWide, draw, drawFigures };
 })();
-const $101 = (() => { // town/closeups/things.js
-const { band, curve, ellipse, place } = $81;
-const { drawFigures } = $100;
+const $102 = (() => { // town/closeups/things.js
+const { band, curve, ellipse, place } = $82;
+const { drawFigures } = $101;
 const INK = '#1c1a1d', PALE = '#f3efe4', RED = '#cf3b30', DEEP = '#96242a', GOLD = '#dba63a', STEEL = '#c9ccc6';
 const box = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], flip = (l) => l.map(([x, y, c]) => [-x, y, c]), both = (l) => [...l, ...flip(l.slice(1, -1)).reverse()];
 const THINGS = {
@@ -11970,11 +11995,11 @@ const $default = things;
 const emblem = (s, id, ...a) => (things[id] || ((...b) => paint(HAT, ...b)))(s, ...a);
 return { default: $default, things, emblem };
 })();
-const $99 = (() => { // town/closeups/yours.js
-const { Sheet, band, ellipse, place, random, textWidth } = $81;
-const { Cut } = $87;
-const { draw, drawFigures, figuresWide } = $100;
-const { emblem } = $101;
+const $100 = (() => { // town/closeups/yours.js
+const { Sheet, band, ellipse, place, random, textWidth } = $82;
+const { Cut } = $88;
+const { draw, drawFigures, figuresWide } = $101;
+const { emblem } = $102;
 const SHOWN = 1.14, INK = '#1c1a1d', PAPER = '#f4f0e6', RED = '#c5372e', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rect = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 const $default = function (w, h, data) { const [s, U, V] = arrange(Sheet, w, h, data); return s.finish({ centre: [U / 2, V / 2] }); }
 function pieces(a, data) { const [s, U, V] = arrange(Cut, 1000 * a, 1000, data); return s.finish(rect(0, 0, U, V)).map((q) => ({ ...q, p: q.p.map(([x, y]) => [x / U, 1 - y / V]).reverse(), seams: q.seams && q.seams.map((i) => (q.p.length * 2 - 2 - i) % q.p.length) })); }
@@ -12108,18 +12133,18 @@ function blocks(g) {
 }
 return { default: $default, pieces };
 })();
-const $102 = (() => { // town/windows.js
-const anchor = $90;
-const barber = $91;
-const bottle = $92;
-const cottage = $98;
-const fish = $95;
-const mask = $93;
-const plant = $96;
-const samples = $97;
-const { gist, hang } = $86;
-const { Kit } = $75;
-const { bars, win } = $77;
+const $103 = (() => { // town/windows.js
+const anchor = $91;
+const barber = $92;
+const bottle = $93;
+const cottage = $99;
+const fish = $96;
+const mask = $94;
+const plant = $97;
+const samples = $98;
+const { gist, hang } = $87;
+const { Kit } = $76;
+const { bars, win } = $78;
 const PANE = 0.024;       // where the glass is, before the wall
 const SHOPS = {
   'SHIP CHANDLER': [anchor, 1.25, ['rope', 'dove']],
@@ -12153,10 +12178,10 @@ function windows(k) {
 }
 return { windowAt, sheetAt, windows };
 })();
-const $103 = (() => { // town/garden.js
-const { at: own, BOX } = $94;
-const { bracket, building, door, fence, panes, rect, smokestack, stairs, tree, win } = $77;
-const { lay, lens, slip, swell } = $88;
+const $104 = (() => { // town/garden.js
+const { at: own, BOX } = $95;
+const { bracket, building, door, fence, panes, rect, smokestack, stairs, tree, win } = $78;
+const { lay, lens, slip, swell } = $89;
 const UP = 3.5;                                        // the upper floor
 const GARDEN = [15.4, -36, 24.8, -24];          // x0 z0 x1 z1, the house stands along its east side
 const DECK = [20.8, -30], STAIR = [23.4, -34.8, -30];  // the open floor from there to the house; the stair: its west side, foot and head
@@ -12289,34 +12314,34 @@ function backs(k) {
 }
 return { GARDEN, TREE, gardenGround, garden, TABLE, MIDDLE };
 })();
-const $89 = (() => { // town/looks.js
-const { EYE, TALL } = $86;
-const { north, pier } = $76;
-const anchor = $90.default;
-const { dove } = $90;
-const barber = $91.default;
-const { duncan } = $91;
-const bottle = $92.default;
-const { longhi } = $92;
-const calla = $82.default;
-const eggplant = $94.default;
-const { bare } = $94;
-const fish = $95.default;
-const flowers = $83.default;
-const fruit = $84.default;
-const mask = $93.default;
-const { love } = $93;
-const plant = $96.default;
-const { okeeffe } = $96;
-const samples = $97.default;
-const umbrella = $85.default;
-const window_ = $98.default;
-const { STREET: COTTAGE, hartley } = $98;
-const yours = $99.default;
-const { waitedFor } = $81;
-const { sheetAt, windowAt } = $102;
-const { MIDDLE, TABLE } = $103;
-const { APART, FLOWERS, FRUITS, LILIES, STROLL } = $80;
+const $90 = (() => { // town/looks.js
+const { EYE, TALL } = $87;
+const { north, pier } = $77;
+const anchor = $91.default;
+const { dove } = $91;
+const barber = $92.default;
+const { duncan } = $92;
+const bottle = $93.default;
+const { longhi } = $93;
+const calla = $83.default;
+const eggplant = $95.default;
+const { bare } = $95;
+const fish = $96.default;
+const flowers = $84.default;
+const fruit = $85.default;
+const mask = $94.default;
+const { love } = $94;
+const plant = $97.default;
+const { okeeffe } = $97;
+const samples = $98.default;
+const umbrella = $86.default;
+const window_ = $99.default;
+const { STREET: COTTAGE, hartley } = $99;
+const yours = $100.default;
+const { waitedFor } = $82;
+const { sheetAt, windowAt } = $103;
+const { MIDDLE, TABLE } = $104;
+const { APART, FLOWERS, FRUITS, LILIES, STROLL } = $81;
 const still = (id, title, ref, at, deg, picture, r = 3.5, turned) => {
   const a = deg * Math.PI / 180, painted = paint => (w, h, waiting, data) => { waitedFor(waiting); return paint(w, h, data); };
   return { id, title, ref, at, r, picture: painted(picture), ...(turned ? { turned: { picture: painted(turned) } } : {}), view: { pos: [at[0] + Math.sin(a) * 1.9, at[1] + 0.15, at[2] + Math.cos(a) * 1.9], look: at, fov: 34 } };
@@ -12350,8 +12375,8 @@ const LOOKS = [
 ];
 return { poster, LOOKS };
 })();
-const $104 = (() => { // town/people.js
-const { north, pier } = $76;
+const $105 = (() => { // town/people.js
+const { north, pier } = $77;
 const DRESSES = {
   olive: { coat: 'olive', legs: 'umber', skin: 'rose', hat: 'boater', hatC: 'straw', shirt: 'chalk', spark: 'signRed' },
   plum: { coat: 'plum', skirt: 'plum', legs: 'chalk', skin: 'rose', hat: 'cloche', hatC: 'lemon' },
@@ -12438,7 +12463,7 @@ function people(up) {
 }
 return { people };
 })();
-const $106 = (() => { // town/minis.js
+const $107 = (() => { // town/minis.js
 
 const P = (c, ...n) => [c, n.reduce((l, v, i) => (i % 2 ? l[l.length - 1].push(v) : l.push([v]), l), [])];     // corners as one flat row of numbers
 const box = (c, x0, y0, x1, y1) => P(c, x0, y0, x1, y0, x1, y1, x0, y1);
@@ -12745,11 +12770,11 @@ const MINIS = [
 ];
 return { MINIS };
 })();
-const $105 = (() => { // town/gallery.js
-const { pieces } = $99;
-const { poster } = $89;
-const { MINIS } = $106;
-const { bars, rect, shopfront } = $77;
+const $106 = (() => { // town/gallery.js
+const { pieces } = $100;
+const { poster } = $90;
+const { MINIS } = $107;
+const { bars, rect, shopfront } = $78;
 const all = c => ({ f: c, b: c, l: c, r: c, t: c, u: c }), held = { flags: ['painted', 'plain'] }, flat = { edge: 0, ...held };
 const PANE = [-3.35, 0.65, 1.975, 2.55];        // x0 y0 x1 y1 of the glass, seen from the street
 function toLet(k) {
@@ -12828,9 +12853,9 @@ function frame(k, m, x, y, w, h) {
 }
 return { PANE, toLet, ROOM, INSIDE, gallery };
 })();
-const $107 = (() => { // town/moves.js
-const { Kit } = $75;
-const { SHOPS, isOpen } = $78;
+const $108 = (() => { // town/moves.js
+const { Kit } = $76;
+const { SHOPS, isOpen } = $79;
 const rad = d => d * Math.PI / 180, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), smooth = t => t * t * (3 - 2 * t);
 const rnd = v => { const s = Math.sin(v * 127.1 + 3.3) * 43758.5453; return s - Math.floor(s); };
 const make = fn => { const k = new Kit(); fn(k); return { faces: k.faces, lines: k.lines, signs: k.signs }; };
@@ -12920,8 +12945,8 @@ function fishing(boat, way, ground, sea) {
 }
 return { stock, blinds, hands, fishing };
 })();
-const $108 = (() => { // town/map.js
-const { north, pier } = $76;
+const $109 = (() => { // town/map.js
+const { north, pier } = $77;
 const N = north.out, P = pier.out;
 const WHOLE = { middle: [17, -50], high: 218, wide: 174 };
 const SIGHTS = [
@@ -12948,8 +12973,8 @@ const STREETS = [
 ];
 return { WHOLE, SIGHTS, STREETS };
 })();
-const $109 = (() => { // town/landmarks.js
-const { arch, building, gableRoof, ladder, lattice, panes, plume, rect, lobes, smokestack, waterTower, win, winGrid } = $77;
+const $110 = (() => { // town/landmarks.js
+const { arch, building, gableRoof, ladder, lattice, panes, plume, rect, lobes, smokestack, waterTower, win, winGrid } = $78;
 const all = c => ({ f: c, b: c, l: c, r: c, t: c, u: c });
 function grainElevator(k) {
   for (const x of [-5, 5]) k.drum(x, -4, 5, 5, 3, 21, 28, 'paper');
@@ -13190,21 +13215,21 @@ function backStairs(k, { boards, door, ironStair, rect }) {
 }
 return { grainElevator, church, steeple, dome, clockDome, townHall, engineHouse, factory, wirelessMast, liner, cowl, schooner, lighthouse, dory, kiln, backStairs };
 })();
-const $74 = (() => { // town/index.js
-const { Kit } = $75;
-const { north, pier } = $76;
-const { board, bricks, building, clapboard, cupLamp, door, fence, guyPole, ironStair, lamp, panes, patchwork, pole, rect, horn, smokestack, smother, stairs, tree, waterTower, win } = $77;
-const { arched, barrow, tilted } = $79;
-const { flowerLoad, flowerStall, friends, fruitLoad } = $80;
-const { LOOKS } = $89;
-const { LIGHTS } = $78;
-const { people } = $104;
-const { gallery, INSIDE, ROOM, toLet } = $105;
-const { garden, gardenGround, GARDEN } = $103;
-const { blinds, stock, fishing, hands } = $107;
-const { SIGHTS, STREETS: NAMES, WHOLE } = $108;
-const { windows } = $102;
-const { backStairs, church, clockDome, dory, engineHouse, factory, grainElevator, kiln, lighthouse, liner, schooner, townHall, wirelessMast } = $109;
+const $75 = (() => { // town/index.js
+const { Kit } = $76;
+const { north, pier } = $77;
+const { board, bricks, building, clapboard, cupLamp, door, fence, guyPole, ironStair, lamp, panes, patchwork, pole, rect, horn, smokestack, smother, stairs, tree, waterTower, win } = $78;
+const { arched, barrow, tilted } = $80;
+const { flowerLoad, flowerStall, friends, fruitLoad } = $81;
+const { LOOKS } = $90;
+const { LIGHTS } = $79;
+const { people } = $105;
+const { gallery, INSIDE, ROOM, toLet } = $106;
+const { garden, gardenGround, GARDEN } = $104;
+const { blinds, stock, fishing, hands } = $108;
+const { SIGHTS, STREETS: NAMES, WHOLE } = $109;
+const { windows } = $103;
+const { backStairs, church, clockDome, dory, engineHouse, factory, grainElevator, kiln, lighthouse, liner, schooner, townHall, wirelessMast } = $110;
 const SEA = -1.8, TERRACE = 5;
 const DRIFT = 2.6, shore = z => (SEA - 0.1) * (z + 9) / 35;
 const sand = (x, z) => Math.max(shore(z), shore(0) * (x - 62) / DRIFT + shore(DRIFT) * Math.max(0, z) / DRIFT);
@@ -13611,9 +13636,9 @@ function buildTown() {
 }
 return { default: buildTown };
 })();
-const $110 = (() => { // town/sounds.js
-const { crowd, EVENTS, SHOPS } = $78;
-const { north, pier } = $76;
+const $111 = (() => { // town/sounds.js
+const { crowd, EVENTS, SHOPS } = $79;
+const { north, pier } = $77;
 const P = pier.out, N = north.out;
 const shop = sign => ({ hours: SHOPS[sign].slice(0, 2), edge: 0.4 }), people = place => h => crowd(place, h), when = name => EVENTS.filter(e => e.name === name).map(e => e.at);
 const rect = (x0, z0, x1, z1) => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
@@ -13734,8 +13759,8 @@ return { default: $default };
 })();
 const $0 = (() => { // src/play.js
 const { boot } = $1;
-const town = $74.default;
-const sounds = $110.default;
+const town = $75.default;
+const sounds = $111.default;
 const { openWords, put } = $34;
 openWords();
 const say = (e) => { console.error(e); put(document.getElementById('start'), /webgl/i.test(String(e)) ? { en: 'This browser cannot open WebGL2. Please try a recent Chrome, Edge, Firefox or Safari.', zh: '这个浏览器打不开 WebGL2，换新版 Chrome、Edge、Firefox 或 Safari 试试' } : { en: `Could not draw it: ${e.message || e}`, zh: `画不出来：${e.message || e}` }); };
